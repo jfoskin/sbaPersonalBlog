@@ -7,7 +7,9 @@ let issueTitle = document.getElementById("issueTitle");
 let issueDetails = document.getElementById("details");
 const listOfIssues = document.getElementById("listOfIssues");
 const submitBtn = document.getElementById("addIssueBtn");
+
 const form = document.querySelector("form");
+const updateForm = document.querySelector(".updateForm");
 
 //Declare Functions
 
@@ -27,7 +29,7 @@ function addIssue() {
 		issueTitle: issueTitle.value.trim(),
 		issueDetails: issueDetails.value.trim(),
 	});
-	localStorage.setItem("posts", JSON.stringify(posts));
+	// localStorage.setItem("posts", JSON.stringify(posts));
 
 	// console.log(posts);
 	listOfIssues.appendChild(issue);
@@ -46,29 +48,47 @@ function handleSubmit(e) {
 }
 
 function handleClick(e) {
-	console.log(e.target);
+	// console.log(e.target);
 	if (e.target.classList.contains("remove")) {
 		let item = e.target.closest("li");
-		console.log(item);
+		// console.log(item);
 		item.remove();
 		for (post of posts) {
 			localStorage.removeItem(post);
 		}
 	} else if (e.target.classList.contains("edit")) {
-		handleEdit(e);
+		document.querySelector(".modalBg").style.display = "block";
+		handleEdit();
 		// let editMessage = e.target.nextElementSibling;
 		// let editBox = document.createElement("textarea");
 	}
 }
 
-function handleEdit(e) {
-	let editMessage = e.target;
+function handleEdit() {
+	const modalContent = document.querySelector(".modalContent");
+	let modalEditContent = document.createElement("form");
 
-	let modalContent = document.createElement("div");
+	let editTitle = document.createElement("input");
 	let editBox = document.createElement("textarea");
-	console.log(editMessage);
-	console.log(e);
-	modalContent.classList = "modalContent";
+	let update = document.createElement("button");
+	update.classList = "updateIssue";
+	modalEditContent.classList = "updateForm";
+	update.textContent = "Update";
+	// console.log(editMessage);
+	console.log(modalContent);
+	// console.log(modalEditContent);
+	// console.log(e);
+
+	modalEditContent.appendChild(editTitle);
+	modalEditContent.appendChild(editBox);
+	modalEditContent.appendChild(update);
+	modalContent.appendChild(modalEditContent);
+
+	// updateForm.addEventListener("submit", function (e) {
+	// 	// document.querySelector(".modalBg").style.display = "block";
+	// 	issueTitle.value = editTitle.value;
+	// 	issueDetails.value = editBox.value;
+	// });
 }
 
 //Call Functions
@@ -83,7 +103,7 @@ window.addEventListener("load", function () {
 		<h4>${post.issueTitle}</h4>
 		<p>${post.issueDetails}</p>
 		 <button class='edit'>Edit</button>
-		 <div class='modalBg'> 
+		 <div class='modalBg'>
 		 <div class='modalContent'></div>
 		 </div>
 		 <button class='remove'>Delete</button>

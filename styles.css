@@ -25,11 +25,16 @@ body {
 .form-group {
 	display: flex;
 	flex-direction: column;
-	width: 40%;
+	width: 50%;
 }
 
 input {
 	padding: 10px;
+	font-size: 16px;
+	margin-top: 5px;
+}
+textarea {
+	padding: 50px;
 	font-size: 16px;
 	margin-top: 5px;
 }
@@ -95,10 +100,10 @@ input:focus:invalid {
 	position: absolute;
 	top: 0;
 	display: flex;
-	object-fit: cover;
+	/* object-fit: cover; */
 	justify-content: center;
 	align-items: center;
-	/* display: none; */
+	display: none;
 }
 
 .modalContent {
@@ -107,4 +112,19 @@ input:focus:invalid {
 	background-color: white;
 	border-radius: 4px;
 	text-align: center;
+	padding: 20px;
+	top: 0;
+}
+.modalContent input {
+	width: 50%;
+	display: block;
+	margin: 20px auto;
+	padding: 10px;
+	font-size: 16px;
+}
+.modalContent textarea {
+	width: 50%;
+	display: block;
+	margin: 20px auto;
+	padding: 40px;
 }
