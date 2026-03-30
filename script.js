@@ -10,13 +10,14 @@ const submitBtn = document.getElementById("addIssueBtn");
 
 const form = document.querySelector("form");
 const updateForm = document.querySelector(".updateForm");
+// const hiddenId = document.querySelectorAll(".hiddenId");
 
 //Declare Functions
 // localStorage.clear();
 // function uid() {
 // 	return Date.now().toString(36) + Math.random().toString(36).substr(2);
 // }
-
+// console.log(hiddenId);
 function addIssue() {
 	const issue = document.createElement("li");
 	let uid = Date.now().toString(36) + Math.random().toString(36);
@@ -25,6 +26,7 @@ function addIssue() {
 	issue.innerHTML = `<div id='issuegroup'>
 	<h4>${issueTitle.value}</h4>
 	<p>${issueDetails.value}</p>
+	<div class='hiddenId'>${uid}</div>
 	<button class='edit'>Edit</button>
 	<div class='modalBg'>
 	<div class='modalContent'></div>
@@ -38,9 +40,9 @@ function addIssue() {
 		issueDetails: issueDetails.value.trim(),
 		createdAt: date,
 	});
-	// localStorage.setItem("posts", JSON.stringify(posts));
+	localStorage.setItem("posts", JSON.stringify(posts));
 
-	console.log(posts);
+	// console.log(posts);
 	listOfIssues.appendChild(issue);
 
 	issueTitle.value = "";
@@ -60,16 +62,10 @@ function handleClick(e) {
 	// console.log(e.target);
 	if (e.target.classList.contains("remove")) {
 		let item = e.target.closest("li");
-		// console.log(item);
 		item.remove();
-		for (post of posts) {
-			localStorage.removeItem(post);
-		}
 	} else if (e.target.classList.contains("edit")) {
 		document.querySelector(".modalBg").style.display = "block";
 		handleEdit(e);
-		// let editMessage = e.target.nextElementSibling;
-		// let editBox = document.createElement("textarea");
 	}
 }
 
@@ -123,6 +119,7 @@ window.addEventListener("load", function () {
 		savedPosts.innerHTML = `<div id='issuegroup'>
 		<h4>${post.issueTitle}</h4>
 		<p>${post.issueDetails}</p>
+		
 		 <button class='edit'>Edit</button>
 		 <div class='modalBg'>
 		 <div class='modalContent'></div>

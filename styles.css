@@ -136,3 +136,8 @@ input:focus:invalid {
 	font-size: 42px;
 	tranform: rotate(45deg);
 }
+
+.hiddenId {
+	/* visibility: hidden; */
+	display: none;
+}
