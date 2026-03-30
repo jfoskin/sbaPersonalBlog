@@ -20,6 +20,7 @@ const updateForm = document.querySelector(".updateForm");
 function addIssue() {
 	const issue = document.createElement("li");
 	let uid = Date.now().toString(36) + Math.random().toString(36);
+	let date = new Date();
 
 	issue.innerHTML = `<div id='issuegroup'>
 	<h4>${issueTitle.value}</h4>
@@ -35,6 +36,7 @@ function addIssue() {
 		id: uid,
 		issueTitle: issueTitle.value.trim(),
 		issueDetails: issueDetails.value.trim(),
+		createdAt: date,
 	});
 	// localStorage.setItem("posts", JSON.stringify(posts));
 
